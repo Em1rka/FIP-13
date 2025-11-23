@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Browse Opportunities – BizHelp</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/real_project/styles/browse_style.css" />
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <div class="nav-left">
+      <a href="../index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+        <div class="logo-mark">↻</div>
+        <div class="logo-text">BizHelp</div>
+      </a>
+    </div>
+
+    <nav class="nav-center">
+      <a href="../index.html">Home</a>
+      <a href="browse.html" class="active">Browse</a>
+      <a href="students.html">Students</a>
+      <a href="businesses.html">Businesses</a>
+    </nav>
+
+    <div class="nav-right">
+      <a href="signin.html">Sign In</a>
+      <a href="get-started.html">
+        <button class="btn btn-primary">Get Started</button>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="browse-hero">
+    <div class="container">
+      <h1 class="browse-title">Browse Opportunities</h1>
+      <p class="browse-subtitle">
+        Discover gigs, internships, and part-time roles from verified businesses.
+      </p>
+    </div>
+  </section>
+
+  <section class="browse-section section-divider">
+    <div class="container">
+      <div class="browse-layout">
+        <aside class="browse-filters">
+          <div class="filters-card">
+            <h2 class="filters-title">Filters</h2>
+
+            <div class="filter-group">
+              <label class="filter-label" for="filter-search">Search</label>
+              <div class="filter-input-wrapper">
+                <span class="filter-input-icon">🔍</span>
+                <input id="filter-search" type="text"
+                       class="filter-input filter-input-with-icon"
+                       placeholder="Keywords..." />
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="filter-type">Type</label>
+              <select id="filter-type" class="filter-select">
+                <option value="all">All types</option>
+                <option value="internship">Internship</option>
+                <option value="gig">Gig</option>
+                <option value="part-time">Part-time</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="filter-duration">Duration</label>
+              <select id="filter-duration" class="filter-select">
+                <option value="any">Any duration</option>
+                <option value="short">&le; 3 months</option>
+                <option value="medium">4–5 months</option>
+                <option value="long">&ge; 6 months</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="filter-pay">Pay Type</label>
+              <select id="filter-pay" class="filter-select">
+                <option value="all">All</option>
+                <option value="hourly">Hourly</option>
+                <option value="fixed">Fixed</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="filter-rate">Hourly Rate</label>
+              <select id="filter-rate" class="filter-select">
+                <option value="any">Any rate</option>
+                <option value="under20">Under $20/hr</option>
+                <option value="20to25">$20–25/hr</option>
+                <option value="above25">Above $25/hr</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="filter-location">Location</label>
+              <input id="filter-location" type="text"
+                     class="filter-input"
+                     placeholder="City, State, or Remote" />
+            </div>
+
+            <div class="filter-reset-wrapper">
+              <button id="filter-reset" class="filter-reset-btn">Reset Filters</button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="browse-results">
+          <div class="browse-results-header">
+            <div class="browse-sort-left">
+              <span class="browse-sort-label">Sort by:</span>
+              <button class="sort-select">
+                <span>Newest</span>
+                <span class="sort-chevron">⌄</span>
+              </button>
+            </div>
+            <div class="browse-count" id="results-count">
+              Showing 8 opportunities
+            </div>
+          </div>
+
+          <div class="browse-results-list" id="results-list">
+            <article class="opp-card"
+                     data-type="part-time"
+                     data-duration="3"
+                     data-pay="hourly"
+                     data-rate-min="15" data-rate-max="20"
+                     data-location="remote">
+              <div class="opp-header-row">
+                <div>
+                  <div class="opp-title">Social Media Manager</div>
+                  <div class="opp-company">EcoTech Solutions</div>
+                </div>
+                <div class="opp-badge">remote</div>
+              </div>
+              <div class="opp-tags">
+                <span class="tag">Social Media</span>
+                <span class="tag">Canva</span>
+                <span class="tag">Copywriting</span>
+              </div>
+              <div class="opp-meta">
+                <div class="opp-meta-row">
+                  <div class="opp-meta-icon">$</div>
+                  <div><span class="opp-meta-value">$15–20/hr</span></div>
+                </div>
+                <div class="opp-meta-row">
+                  <div class="opp-meta-icon">⏱</div>
+                  <div><span class="opp-meta-value">3 months</span></div>
+                </div>
+                <div class="opp-meta-row">
+                  <div class="opp-meta-icon">📍</div>
+                  <div><span class="opp-meta-value">Remote</span></div>
+                </div>
+              </div>
+              <div class="opp-apply">
+                <button class="btn-apply">
+                  <span class="btn-apply-icon">🧳</span><span>Apply Now</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- 2 -->
+            <article class="opp-card"
+                     data-type="internship"
+                     data-duration="6"
+                     data-pay="hourly"
+                     data-rate-min="12" data-rate-max="15"
+                     data-location="san francisco, ca">
+              <div class="opp-header-row">
+                <div>
+                  <div class="opp-title">Marketing Intern</div>
+                  <div class="opp-company">Green Valley NGO</div>
+                </div>
+                <div class="opp-badge">hybrid</div>
+              </div>
+              <div class="opp-tags">
+                <span class="tag">Marketing</span>
+                <span class="tag">Analytics</span>
+                <span class="tag">Email Campaigns</span>
+              </div>
+              <div class="opp-meta">
+                <div class="opp-meta-row">
+                  <div class="opp-meta-icon">$</div>
+                  <div><span class="opp-meta-value">$12–15/hr</span></div>
+                </div>
+                <div class="opp-meta-row">
+                  <div class="opp-meta-icon">⏱</div>
+                  <div><span class="opp-meta-value">6 months</span></div>
+                </div>
+                <div class="opp-meta-row">
+                  <div class="opp-meta-icon">📍</div>
+                  <div><span class="opp-meta-value">San Francisco, CA</span></div>
+                </div>
+              </div>
+              <div class="opp-apply">
+                <button class="btn-apply">
+                  <span class="btn-apply-icon">🧳</span><span>Apply Now</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- 3 -->
+            <article class="opp-card"
+                     data-type="gig"
+                     data-duration="2"
+                     data-pay="hourly"
+                     data-rate-min="25" data-rate-max="35"
+                     data-location="remote">
+              <div class="opp-header-row">
+                <div>
+                  <div class="opp-title">Web Developer Gig</div>
+                  <div class="opp-company">StartupHub</div>
+                </div>
+                <div class="opp-badge">remote</div>
+              </div>
+              <div class="opp-tags">
+                <span class="tag">React</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Tailwind</span>
+              </div>
+              <div class="opp-meta">
+                <div class="opp-meta-row">
+                  <div class="opp-meta-icon">$</div>
+                  <div><span class="opp-meta-value">$25–35/hr</span></div>
+                </div>
+                <div class="opp-meta-row">
+                  <div class="opp-meta-icon">⏱</div>
+                  <div><span class="opp-meta-value">2 months</span></div>
+                </div>
+                <div class="opp-meta-row">
+                  <div class="opp-meta-icon">📍</div>
+                  <div><span class="opp-meta-value">Remote</span></div>
+                </div>
+              </div>
+              <div class="opp-apply">
+                <button class="btn-apply">
+                  <span class="btn-apply-icon">🧳</span><span>Apply Now</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- 4 -->
+            <article class="opp-card"
+                     data-type="part-time"
+                     data-duration="4"
+                     data-pay="hourly"
+                     data-rate-min="16" data-rate-max="22"
+                     data-location="remote">
+              <div class="opp-header-row">
+                <div>
+                  <div class="opp-title">Content Writer</div>
+                  <div class="opp-company">Digital Agency Co</div>
+                </div>
+                <div class="opp-badge">remote</div>
+              </div>
+              <div class="opp-tags">
+                <span class="tag">Writing</span>
+                <span class="tag">SEO</span>
+                <span class="tag">WordPress</span>
+              </div>
+              <div class="opp-meta">
+                <div class="opp-meta-row">
+                  <div class="opp-meta-icon">$</div>
+                  <div><span class="opp-meta-value">$16–22/hr</span></div>
+                </div>
+                <div class="opp-meta-row">
+                  <div class="opp-meta-icon">⏱</div>
+                  <div><span class="opp-meta-value">4 months</span></div>
+                </div>
+                <div class="opp-meta-row">
+                  <div class="opp-meta-icon">📍</div>
+                  <div><span class="opp-meta-value">Remote</span></div>
+                </div>
+              </div>
+              <div class="opp-apply">
+                <button class="btn-apply">
+                  <span class="btn-apply-icon">🧳</span><span>Apply Now</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- 5 -->
+            <article class="opp-card"
+                     data-type="gig"
+                     data-duration="3"
+                     data-pay="hourly"
+                     data-rate-min="18" data-rate-max="24"
+                     data-location="new york, ny">
+              <div class="opp-header-row">
+                <div>
+                  <div class="opp-title">Graphic Designer</div>
+                  <div class="opp-company">Creative Studio</div>
+                </div>
+                <div class="opp-badge">on-site</div>
+              </div>
+              <div class="opp-tags">
+                <span class="tag">Figma</span>
+                <span class="tag">Illustrator</span>
+                <span class="tag">Branding</span>
+              </div>
+              <div class="opp-meta">
+                <div class="opp-meta-row">
+                  <div class="opp-meta-icon">$</div>
+                  <div><span class="opp-meta-value">$18–24/hr</span></div>
+                </div>
+                <div class="opp-meta-row">
+                  <div class="opp-meta-icon">⏱</div>
+                  <div><span class="opp-meta-value">3 months</span></div>
+                </div>
+                <div class="opp-meta-row">
+                  <div class="opp-meta-icon">📍</div>
+                  <div><span class="opp-meta-value">New York, NY</span></div>
+                </div>
+              </div>
+              <div class="opp-apply">
+                <button class="btn-apply">
+                  <span class="btn-apply-icon">🧳</span><span>Apply Now</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- 6 -->
+            <article class="opp-card"
+                     data-type="internship"
+                     data-duration="5"
+                     data-pay="hourly"
+                     data-rate-min="20" data-rate-max="28"
+                     data-location="boston, ma">
+              <div class="opp-header-row">
+                <div>
+                  <div class="opp-title">Data Analyst Assistant</div>
+                  <div class="opp-company">TechStart Inc</div>
+                </div>
+                <div class="opp-badge">hybrid</div>
+              </div>
+              <div class="opp-tags">
+                <span class="tag">Excel</span>
+                <span class="tag">Python</span>
+                <span class="tag">SQL</span>
+              </div>
+              <div class="opp-meta">
+                <div class="opp-meta-row">
+                  <div class="opp-meta-icon">$</div>
+                  <div><span class="opp-meta-value">$20–28/hr</span></div>
+                </div>
+                <div class="opp-meta-row">
+                  <div class="opp-meta-icon">⏱</div>
+                  <div><span class="opp-meta-value">5 months</span></div>
+                </div>
+                <div class="opp-meta-row">
+                  <div class="opp-meta-icon">📍</div>
+                  <div><span class="opp-meta-value">Boston, MA</span></div>
+                </div>
+              </div>
+              <div class="opp-apply">
+                <button class="btn-apply">
+                  <span class="btn-apply-icon">🧳</span><span>Apply Now</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- 7 -->
+            <article class="opp-card"
+                     data-type="gig"
+                     data-duration="2"
+                     data-pay="hourly"
+                     data-rate-min="18" data-rate-max="26"
+                     data-location="remote">
+              <div class="opp-header-row">
+                <div>
+                  <div class="opp-title">Video Editor</div>
+                  <div class="opp-company">Media Productions</div>
+                </div>
+                <div class="opp-badge">remote</div>
+              </div>
+              <div class="opp-tags">
+                <span class="tag">Premiere Pro</span>
+                <span class="tag">After Effects</span>
+                <span class="tag">Storytelling</span>
+              </div>
+              <div class="opp-meta">
+                <div class="opp-meta-row">
+                  <div class="opp-meta-icon">$</div>
+                  <div><span class="opp-meta-value">$18–26/hr</span></div>
+                </div>
+                <div class="opp-meta-row">
+                  <div class="opp-meta-icon">⏱</div>
+                  <div><span class="opp-meta-value">2 months</span></div>
+                </div>
+                <div class="opp-meta-row">
+                  <div class="opp-meta-icon">📍</div>
+                  <div><span class="opp-meta-value">Remote</span></div>
+                </div>
+              </div>
+              <div class="opp-apply">
+                <button class="btn-apply">
+                  <span class="btn-apply-icon">🧳</span><span>Apply Now</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- 8 -->
+            <article class="opp-card"
+                     data-type="part-time"
+                     data-duration="6"
+                     data-pay="hourly"
+                     data-rate-min="14" data-rate-max="18"
+                     data-location="remote">
+              <div class="opp-header-row">
+                <div>
+                  <div class="opp-title">Customer Support Rep</div>
+                  <div class="opp-company">SaaS Startup</div>
+                </div>
+                <div class="opp-badge">remote</div>
+              </div>
+              <div class="opp-tags">
+                <span class="tag">Communication</span>
+                <span class="tag">Problem Solving</span>
+                <span class="tag">Zendesk</span>
+              </div>
+              <div class="opp-meta">
+                <div class="opp-meta-row">
+                  <div class="opp-meta-icon">$</div>
+                  <div><span class="opp-meta-value">$14–18/hr</span></div>
+                </div>
+                <div class="opp-meta-row">
+                  <div class="opp-meta-icon">⏱</div>
+                  <div><span class="opp-meta-value">6 months</span></div>
+                </div>
+                <div class="opp-meta-row">
+                  <div class="opp-meta-icon">📍</div>
+                  <div><span class="opp-meta-value">Remote</span></div>
+                </div>
+              </div>
+              <div class="opp-apply">
+                <button class="btn-apply">
+                  <span class="btn-apply-icon">🧳</span><span>Apply Now</span>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="browse-pagination">
+            <button class="page-btn page-btn-ghost">Previous</button>
+            <button class="page-btn page-btn-active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn page-btn-ghost">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-top">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo-row">
+          <div class="logo-mark">↻</div>
+          <div class="logo-text">BizHelp</div>
+        </div>
+        <p class="footer-text">
+          Connecting students with businesses for meaningful opportunities.
+        </p>
+        <div class="footer-socials">
+          <span>in</span><span>t</span><span>f</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="browse.html">Browse Opportunities</a></li>
+          <li><a href="../index.html#how">How It Works</a></li>
+          <li><a href="../index.html#pricing">Pricing</a></li>
+          <li><a href="#">About Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-heading">For Users</div>
+        <ul class="footer-links">
+          <li><a href="students.html">For Students</a></li>
+          <li><a href="businesses.html">For Businesses</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-heading">Legal</div>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+        <div class="footer-contact">
+          <span class="footer-contact-icon">✉</span>
+          <span>hello@bizhelp.com</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 BizHelp. All rights reserved.
+  </div>
+</footer>
+
+<div class="apply-backdrop" id="apply-backdrop" hidden>
+  <div class="apply-modal" id="apply-modal" role="dialog" aria-modal="true" aria-labelledby="apply-title">
+    <div class="apply-modal-header">
+      <div>
+        <h2 class="apply-title" id="apply-title">
+          Apply for <span id="apply-job-title">Role</span>
+        </h2>
+        <p class="apply-subtitle">
+          at <span id="apply-company">Company</span>
+        </p>
+      </div>
+      <button class="apply-close-btn" id="apply-close" aria-label="Close">×</button>
+    </div>
+
+    <form id="apply-form">
+      <div class="apply-modal-body">
+        <div class="apply-field">
+          <label class="apply-label" for="apply-full-name">Full Name *</label>
+          <input class="apply-input" type="text" id="apply-full-name" name="fullName" placeholder="John Doe" required />
+        </div>
+        <div class="apply-field">
+          <label class="apply-label" for="apply-email">Email *</label>
+          <input class="apply-input" type="email" id="apply-email" name="email" placeholder="john@example.com" required />
+        </div>
+        <div class="apply-field">
+          <label class="apply-label" for="apply-phone">Phone Number</label>
+          <input class="apply-input" type="tel" id="apply-phone" name="phone" placeholder="+1 (555) 123-4567" />
+        </div>
+        <div class="apply-field">
+          <label class="apply-label" for="apply-portfolio">Portfolio URL</label>
+          <input class="apply-input" type="url" id="apply-portfolio" name="portfolio" placeholder="https://yourportfolio.com" />
+        </div>
+        <div class="apply-field">
+          <label class="apply-label" for="apply-resume">Resume URL</label>
+          <input class="apply-input" type="url" id="apply-resume" name="resume" placeholder="https://drive.google.com/your-resume" />
+        </div>
+        <div class="apply-field">
+          <label class="apply-label" for="apply-skills">Skills (comma-separated)</label>
+          <input class="apply-input" type="text" id="apply-skills" name="skills" placeholder="React, TypeScript, Design" />
+        </div>
+        <div class="apply-field">
+          <label class="apply-label" for="apply-years">Years of Experience</label>
+          <input class="apply-input" type="number" min="0" id="apply-years" name="years" placeholder="2" />
+        </div>
+        <div class="apply-field">
+          <label class="apply-label" for="apply-cover">Cover Letter</label>
+          <textarea class="apply-textarea" id="apply-cover" name="cover" placeholder="Tell us why you're interested in this opportunity..."></textarea>
+        </div>
+      </div>
+
+      <div class="apply-modal-footer">
+        <button type="button" class="btn btn-secondary" id="apply-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Submit Application</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/real_project/scripts/browse_script.js"></script>
+</body>
+</html>
